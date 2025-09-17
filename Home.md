@@ -153,16 +153,6 @@ mvn gatling:test
 
 | Microservice Name | Metric | Before | After | Improvement/Observation |
 | :--- | :--- | :--- | :--- | :--- |
-| **MWI Collection Service** | Error Rate (%) | 62% | 0%| ✅ Drastic drop in failed request — fewer timeouts/closed connection exceptions under load |
-|   | CPU Usage (%) | 100% | 35%| 🔧 Less overhead during concurrency due to use of Virtual Threads |
-|   | Memory Usage (MB) | 210MB | 205MB | ⏬ Slight reduction due to virtual stack frames. Not a significant improvement |
-|   | Avg Response Time & Request per sec | - | - | Overall avg response time is ~ 400-500 ms, without error/exception handles around 200 req/sec |
-|   | _**Conclusion**_ | - | - | _As per execution results, the calculated request CPU is 0.5 with limit of 0.7 and memory of 1GB per instance._ |
-| **MWI Delivery Service** | Error Rate (%) | 92% | 0%| ✅ Drastic drop in failed request — fewer timeouts/closed connection exceptions under load |
-|   | CPU Usage (%) | 100% | 40%| 🔧 Less overhead during concurrency due to use of Virtual Threads |
-|   | Memory Usage (MB) | 250MB | 220MB | ⏬ Slight reduction due to use of redis cache & virtual stack frames |
-|   | Avg Response Time & Request per sec | - | - | Overall avg response time is ~ 500-600 ms, without error/exception handles around 200 req/sec |
-|   | _**Conclusion**_ | - | - | _As per execution results, the calculated request CPU is 0.5 with limit of 0.7 and memory of 1GB per instance._ |
 | **MWI API Gateway Service** | _**Conclusion**_ | - | - | _As per execution results, it has been observed that API gateway did not restarted or killed with given load without use of Virtual Threads. Hence, the calculated request CPU is 0.3 with limit of 0.5 and memory of 512MB per instance. But it has been observed that there are few ClosedChannel exception where we are doubting it can due to rate limiter implementation at ingress level. This needs to be confirm with Infra team._ |
 
 
